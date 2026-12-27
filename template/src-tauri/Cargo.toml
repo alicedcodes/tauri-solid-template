@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [lib]
-name = "{{name_snake}}"
+name = "{{name_snake}}_lib"
 crate-type = ["rlib"]
 
 [build-dependencies]
