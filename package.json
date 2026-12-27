@@ -2,6 +2,11 @@
   "name": "tauri-solid-template",
   "version": "1.0.0",
   "license": "ISC",
+  "bin": "./create.js",
+  "files": [
+    "create.js",
+    "template"
+  ],
   "type": "module",
   "dependencies": {
     "@clack/prompts": "^1.9.0"
