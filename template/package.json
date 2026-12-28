@@ -1,5 +1,5 @@
 {
-  "name": "{{name}}",
+  "name": "__NAME__",
   "version": "0.0.0",
   "license": "ISC",
   "type": "module",

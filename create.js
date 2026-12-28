@@ -50,7 +50,11 @@ const answers = await p.group(
         validate: checkName,
       }),
     title: async ({ results }) => {
-      const fallback = String(results.name);
+      const fallback = String(results.name)
+        .split("-")
+        .filter(Boolean)
+        .map((word) => word[0].toUpperCase() + word.slice(1))
+        .join(" ");
       return (
         flags.title ??
         p.text({
@@ -81,16 +85,16 @@ const name = String(answers.name || DEFAULT_NAME);
 const dir = resolve(name);
 
 const values = {
-  "{{name}}": name,
-  "{{name_snake}}": name.replaceAll("-", "_"),
-  "{{title}}": String(answers.title),
-  "{{identifier}}": String(answers.id),
+  __NAME__: name,
+  __NAME_SNAKE__: name.replaceAll("-", "_"),
+  __TITLE__: String(answers.title),
+  __IDENTIFIER__: String(answers.id),
 };
-const pattern = /\{\{(name|name_snake|title|identifier)\}\}/g;
+const pattern = new RegExp(Object.keys(values).join("|"), "g");
 
 await cp(join(import.meta.dirname, "template"), dir, {
   recursive: true,
-  filter: (src) => !["node_modules", "target", "dist"].includes(basename(src)),
+  filter: (src) => !["node_modules", "target", "dist", "gen"].includes(basename(src)),
 });
 
 for (const entry of await readdir(dir, { recursive: true, withFileTypes: true })) {

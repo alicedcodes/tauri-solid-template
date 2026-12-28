@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "{{name}}",
+  "productName": "__NAME__",
   "version": "0.1.0",
-  "identifier": "{{identifier}}",
+  "identifier": "__IDENTIFIER__",
   "build": {
     "frontendDist": "../dist/client",
     "devUrl": "http://localhost:3000",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "{{title}}",
+        "title": "__TITLE__",
         "width": 800,
         "height": 600
       }
