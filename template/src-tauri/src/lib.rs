@@ -2,6 +2,7 @@
 use specta_typescript::Typescript;
 use tauri_specta::{Builder, collect_commands};
 
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = Builder::new().commands(collect_commands![]);
 
