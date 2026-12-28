@@ -27,7 +27,7 @@ export default defineConfig({
   clearScreen: false,
   server: {
     strictPort: false,
-    port: 3000,
+    port: 8877,
   },
   build: {
     target: "esnext",
